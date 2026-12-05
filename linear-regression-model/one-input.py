@@ -56,30 +56,21 @@ def findWeightAndBias(x, y):
     best_w = None
     best_b = None
 
-    for w in range(100, 201):
-        for b in range(-50000, 50001):
-
-            cost = formula(w, b, x, y)
-
-            if best_cost > cost:
-                best_cost = cost
-                best_w = w
-                best_b = b
+    for w in np.arange(100, 201, 0.1):
+        b = np.mean(y) - w * np.mean(x)
+        cost = formula(w, b, x, y)
+        if best_cost > cost:
+            best_cost = cost
+            best_w = w
+            best_b = b
 
     return {"w": best_w, "b": best_b, "cost": best_cost}
 
 
 # cost function find w (Weight)
 def formula(w, b, x, y):
-    cost_sum = 0
-
     m = x.shape[0]
-    for i in range(m):
-        f_w = w * x[i] + b
-        cost = (f_w - y[i]) ** 2
-        cost_sum += cost
-
-    return cost_sum / (m * 2)
+    return np.sum((w * x + b - y) ** 2) / (2 * m)
 
 
 main()
