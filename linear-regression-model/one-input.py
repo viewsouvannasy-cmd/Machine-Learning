@@ -14,10 +14,10 @@ def main():
     # house price
     y_train = randomY(x_train)
 
-    w = findBestWeight(x_train, y_train)
-    b = 0
+    best_cost = findWeightAndBias(x_train, y_train)
+    print(best_cost)
 
-    linear = compute_predict_output(w, x_train, b)
+    linear = compute_predict_output(best_cost["w"], x_train, best_cost["b"])
 
     # plot linear
     plt.plot(x_train, linear, c="b", label="Model Prediction")
@@ -49,39 +49,37 @@ def randomY(x):
     return [i * np.random.randint(100, 200) for i in x]
 
 
+# find best cost function
+def findWeightAndBias(x, y):
+
+    best_cost = float("inf")
+    best_w = None
+    best_b = None
+
+    for w in range(100, 201):
+        for b in range(-50000, 50001):
+
+            cost = formula(w, b, x, y)
+
+            if best_cost > cost:
+                best_cost = cost
+                best_w = w
+                best_b = b
+
+    return {"w": best_w, "b": best_b, "cost": best_cost}
+
+
 # cost function find w (Weight)
-def findWeight(w, x, y):
+def formula(w, b, x, y):
     cost_sum = 0
 
     m = x.shape[0]
     for i in range(m):
-        f_w = w * x[i] + 0
+        f_w = w * x[i] + b
         cost = (f_w - y[i]) ** 2
         cost_sum += cost
 
     return cost_sum / (m * 2)
-
-
-# find best cost function
-def findBestWeight(x, y):
-    base = 100
-    bestWeight = {"w": 0, "cost": 0}
-
-    for i in range(101):
-        cost = findWeight(base, x, y)
-
-        if bestWeight["cost"] == 0:
-            bestWeight["cost"] = cost
-            bestWeight["w"] = base
-        else:
-            if bestWeight["cost"] > cost:
-                bestWeight["cost"] = cost
-                bestWeight["w"] = base
-
-        print(f"Weight {base}: {cost}")
-        base += 1
-
-    return bestWeight["w"]
 
 
 main()
