@@ -7,10 +7,12 @@ n = 100
 np.random.seed(42)
 
 
+# genreal x training example
 def get_x_train():
     return np.random.randint(100, 1000, n)
 
 
+# general y training example
 def get_y_train(x_train):
     return [i * np.random.randint(100, 200) for i in x_train]
 
@@ -56,12 +58,13 @@ def main(x_input):
     # house price
     y_train = get_y_train(x_train)
 
+    # best w and b
     best_cost = findWeightAndBias(x_train, y_train)
 
+    # priction results
     prediction_value = best_cost["w"] * x_input + best_cost["b"]
 
     linear = compute_predict_output(best_cost["w"], x_train, best_cost["b"])
-
     # plot linear
     plt.plot(x_train, linear, c="b", label="Model Prediction")
 
