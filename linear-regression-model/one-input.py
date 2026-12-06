@@ -2,36 +2,17 @@
 import matplotlib.pylab as plt
 import numpy as np
 
-n = 10
+n = 100
 
 np.random.seed(42)
 
 
-def main():
-    # house size
-    x_train = np.random.randint(100, 1000, n)
+def get_x_train():
+    return np.random.randint(100, 1000, n)
 
-    # house price
-    y_train = randomY(x_train)
 
-    best_cost = findWeightAndBias(x_train, y_train)
-    print(best_cost)
-
-    linear = compute_predict_output(best_cost["w"], x_train, best_cost["b"])
-
-    # plot linear
-    plt.plot(x_train, linear, c="b", label="Model Prediction")
-
-    # Set plot
-    plt.scatter(x_train, y_train, marker="x", c="r", label="Actually Values")
-    # Set title
-    plt.title("Housing Prices Prediction")
-    # Set x-aisa
-    plt.xlabel("size (m)")
-    # Set y-aisa
-    plt.ylabel("price ($)")
-    plt.legend()
-    plt.show()
+def get_y_train(x_train):
+    return [i * np.random.randint(100, 200) for i in x_train]
 
 
 # cretae linear line
@@ -42,11 +23,6 @@ def compute_predict_output(w, x, b):
         f_wb[i] = w * x[i] + b
 
     return f_wb
-
-
-# random y_train value depend on x_train
-def randomY(x):
-    return [i * np.random.randint(100, 200) for i in x]
 
 
 # find best cost function
@@ -67,13 +43,65 @@ def findWeightAndBias(x, y):
     return {"w": best_w, "b": best_b, "cost": best_cost}
 
 
-# cost function find w (Weight)
+# cost function find w (Weight) and b (Bias)
 def formula(w, b, x, y):
     m = x.shape[0]
     return np.sum((w * x + b - y) ** 2) / (2 * m)
 
 
-main()
+def main(x_input):
+    # house size
+    x_train = get_x_train()
 
+    # house price
+    y_train = get_y_train(x_train)
+
+    best_cost = findWeightAndBias(x_train, y_train)
+
+    prediction_value = best_cost["w"] * x_input + best_cost["b"]
+
+    linear = compute_predict_output(best_cost["w"], x_train, best_cost["b"])
+
+    # plot linear
+    plt.plot(x_train, linear, c="b", label="Model Prediction")
+
+    # draw x and y line
+    plt.plot([x_input, x_input], [0, prediction_value], c="pink")
+    plt.plot([0, x_input], [prediction_value, prediction_value], c="pink")
+
+    # Set plot
+    plt.scatter(
+        x_train,
+        y_train,
+        marker="x",
+        c="r",
+        label="Actually Values",
+    )
+
+    # Y-hat point
+    plt.scatter(
+        x_input,
+        prediction_value,
+        s=100,
+        c="white",
+        edgecolors="black",
+        linewidths=1.5,
+        label="Y-hat",
+    )
+
+    # Set title
+    plt.title("Housing Prices Prediction")
+    # Set x-aisa
+    plt.xlabel("size (m)")
+    # Set y-aisa
+    plt.ylabel("price ($)")
+
+    plt.legend()
+    plt.show()
+
+    print(f"House prediction price: {prediction_value:.2f}$")
+
+
+main(555)
 
 # %%
