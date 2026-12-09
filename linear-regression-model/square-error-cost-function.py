@@ -65,6 +65,7 @@ def main(x_input):
     prediction_value = best_cost["w"] * x_input + best_cost["b"]
 
     linear = compute_predict_output(best_cost["w"], x_train, best_cost["b"])
+
     # plot linear
     plt.plot(x_train, linear, c="b", label="Model Prediction")
 
