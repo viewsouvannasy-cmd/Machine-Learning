@@ -2,7 +2,7 @@
 import matplotlib.pylab as plt
 import numpy as np
 
-n = 100
+n = 10
 
 np.random.seed(42)
 
@@ -18,11 +18,11 @@ def get_y_train(x_train):
 
 
 # cretae linear line
-def compute_predict_output(w, x, b):
-    m = x.shape[0]
+def compute_predict_output(w, b, x_train):
+    m = x_train.shape[0]
     f_wb = np.zeros(m)
     for i in range(m):
-        f_wb[i] = w * x[i] + b
+        f_wb[i] = w * x_train[i] + b
 
     return f_wb
 
@@ -51,6 +51,35 @@ def formula(w, b, x, y):
     return np.sum((w * x + b - y) ** 2) / (2 * m)
 
 
+# cost function graph that have only weight
+def cost_function_graph_w(w_input):
+
+    x_train = get_x_train()
+    y_train = get_y_train(x_train)
+
+    cost_list = []
+
+    w_list = np.arange(100, 201)
+
+    for w in w_list:
+        cost = formula(w, 0, x_train, y_train)
+        cost_list.append(cost)
+
+    plt.plot(w_list, cost_list)
+
+    plt.ticklabel_format(style="plain", axis="y")
+
+    j_w = formula(w_input, 0, x_train, y_train)
+
+    plt.scatter(w_input, j_w, c="r")
+
+    plt.title("Square error cost function (W)")
+    plt.xlabel("W")
+    plt.ylabel("J(w)")
+
+    plt.show()
+
+
 def main(x_input):
     # house size
     x_train = get_x_train()
@@ -64,7 +93,7 @@ def main(x_input):
     # priction results
     prediction_value = best_cost["w"] * x_input + best_cost["b"]
 
-    linear = compute_predict_output(best_cost["w"], x_train, best_cost["b"])
+    linear = compute_predict_output(best_cost["w"], best_cost["b"], x_train)
 
     # plot linear
     plt.plot(x_train, linear, c="b", label="Model Prediction")
@@ -106,6 +135,9 @@ def main(x_input):
     print(f"House prediction price: {prediction_value:.2f}$")
 
 
-main(555)
+# main(555)
+
+# generate cost function w graph
+cost_function_graph_w(170)
 
 # %%
