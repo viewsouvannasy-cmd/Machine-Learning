@@ -2,23 +2,11 @@
 import matplotlib.pylab as plt
 import numpy as np
 
-n = 10
-
-np.random.seed(42)
-
-
-# genreal x training example
-def get_x_train():
-    return np.random.randint(100, 1000, n)
-
-
-# general y training example
-def get_y_train(x_train):
-    return [i * np.random.randint(100, 200) for i in x_train]
+from data import x_train, y_train
 
 
 # cretae linear line
-def compute_predict_output(w, b, x_train):
+def compute_predict_output(w, b):
     m = x_train.shape[0]
     f_wb = np.zeros(m)
     for i in range(m):
@@ -28,15 +16,15 @@ def compute_predict_output(w, b, x_train):
 
 
 # find best cost function
-def findWeightAndBias(x, y):
+def findWeightAndBias():
 
     best_cost = float("inf")
     best_w = None
     best_b = None
 
     for w in np.arange(100, 201, 0.1):
-        b = np.mean(y) - w * np.mean(x)
-        cost = formula(w, b, x, y)
+        b = np.mean(y_train) - w * np.mean(x_train)
+        cost = formula(w, b)
         if best_cost > cost:
             best_cost = cost
             best_w = w
@@ -46,30 +34,28 @@ def findWeightAndBias(x, y):
 
 
 # cost function find w (Weight) and b (Bias)
-def formula(w, b, x, y):
-    m = x.shape[0]
-    return np.sum((w * x + b - y) ** 2) / (2 * m)
+def formula(w, b):
+    m = x_train.shape[0]
+    return np.sum((w * x_train + b - y_train) ** 2) / (2 * m)
 
 
-# cost function graph that have only weight
+# cost function graph that have only weight and fixd bias to 0
+# the minimun w in main and this function will not be the same
 def cost_function_graph_w(w_input):
-
-    x_train = get_x_train()
-    y_train = get_y_train(x_train)
 
     cost_list = []
 
     w_list = np.arange(100, 201)
 
     for w in w_list:
-        cost = formula(w, 0, x_train, y_train)
+        cost = formula(w, 0)
         cost_list.append(cost)
 
     plt.plot(w_list, cost_list)
 
     plt.ticklabel_format(style="plain", axis="y")
 
-    j_w = formula(w_input, 0, x_train, y_train)
+    j_w = formula(w_input, 0)
 
     plt.scatter(w_input, j_w, c="r")
 
@@ -81,19 +67,13 @@ def cost_function_graph_w(w_input):
 
 
 def main(x_input):
-    # house size
-    x_train = get_x_train()
-
-    # house price
-    y_train = get_y_train(x_train)
-
     # best w and b
-    best_cost = findWeightAndBias(x_train, y_train)
+    best_cost = findWeightAndBias()
 
     # priction results
     prediction_value = best_cost["w"] * x_input + best_cost["b"]
 
-    linear = compute_predict_output(best_cost["w"], best_cost["b"], x_train)
+    linear = compute_predict_output(best_cost["w"], best_cost["b"])
 
     # plot linear
     plt.plot(x_train, linear, c="b", label="Model Prediction")
@@ -123,7 +103,7 @@ def main(x_input):
     )
 
     # Set title
-    plt.title("Housing Prices Prediction")
+    plt.title("House Prediction Price square error cost function")
     # Set x-aisa
     plt.xlabel("size (m)")
     # Set y-aisa
@@ -132,12 +112,11 @@ def main(x_input):
     plt.legend()
     plt.show()
 
-    print(f"House prediction price: {prediction_value:.2f}$")
+    print(f"House {x_input} size prediction price: {prediction_value:.2f}$")
 
 
-# main(555)
+main(555)
 
 # generate cost function w graph
-cost_function_graph_w(170)
-
+# cost_function_graph_w(145.29999999999742)
 # %%
