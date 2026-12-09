@@ -38,7 +38,7 @@ def gradient_descent(iterations, alpha, tol=1e-6):
 
 
 def predict_compute(w, b, x_input):
-    return w * x_input - b
+    return w * x_input + b
 
 
 # create linear prediction
@@ -57,7 +57,7 @@ def main(x_input):
 
     lam_max = np.linalg.eigvalsh(H).max()
     alpha = 1 / lam_max
-    iterations = 100
+    iterations = 10000
 
     w, b = gradient_descent(iterations=iterations, alpha=alpha)
 

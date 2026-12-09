@@ -71,7 +71,7 @@ def main(x_input):
     best_cost = findWeightAndBias()
 
     # priction results
-    prediction_value = best_cost["w"] * x_input + best_cost["b"]
+    y_hat = best_cost["w"] * x_input + best_cost["b"]
 
     linear = compute_predict_output(best_cost["w"], best_cost["b"])
 
@@ -79,8 +79,8 @@ def main(x_input):
     plt.plot(x_train, linear, c="b", label="Model Prediction")
 
     # draw x and y line
-    plt.plot([x_input, x_input], [0, prediction_value], c="pink")
-    plt.plot([0, x_input], [prediction_value, prediction_value], c="pink")
+    plt.plot([x_input, x_input], [0, y_hat], c="pink")
+    plt.plot([0, x_input], [y_hat, y_hat], c="pink")
 
     # Set plot
     plt.scatter(
@@ -94,7 +94,7 @@ def main(x_input):
     # Y-hat point
     plt.scatter(
         x_input,
-        prediction_value,
+        y_hat,
         s=100,
         c="white",
         edgecolors="black",
@@ -112,7 +112,7 @@ def main(x_input):
     plt.legend()
     plt.show()
 
-    print(f"House {x_input} size prediction price: {prediction_value:.2f}$")
+    print(f"House {x_input} size prediction price: {y_hat:.2f}$")
 
 
 main(555)
