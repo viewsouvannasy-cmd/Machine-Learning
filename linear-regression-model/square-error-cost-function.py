@@ -66,6 +66,41 @@ def cost_function_graph_w(w_input):
     plt.show()
 
 
+# genrate 3d cost function graph
+def cost_function_3D_graph(w, b):
+
+    w_list = np.linspace(w - 50, w + 50, 101)
+
+    b_best = np.mean(y_train) - w_list * np.mean(x_train)
+    b_list = np.linspace(min(b_best.min(), b), max(b_best.max(), b), 101)
+
+    W, B = np.meshgrid(w_list, b_list)
+    cost = np.vectorize(formula)(W, B)
+
+    fig = plt.figure(figsize=(9, 7))
+    ax = fig.add_subplot(projection="3d")
+    surface = ax.plot_surface(W, B, cost, cmap="viridis", alpha=0.8)
+
+    ax.scatter(
+        w,
+        b,
+        formula(w, b),
+        color="black",
+        s=60,
+        label="Your point",
+    )
+
+    i, j = np.unravel_index(np.argmin(cost), cost.shape)
+    ax.scatter(W[i, j], B[i, j], cost[i, j], color="red", s=60, label="Minimum")
+
+    ax.set_title("cost function (w , b)")
+    ax.set_xlabel("W")
+    ax.set_ylabel("B")
+    ax.set_zlabel("J(w, b)")
+    ax.legend()
+    fig.colorbar(surface, shrink=0.6)
+
+
 def main(x_input):
     # best w and b
     best_cost = findWeightAndBias()
@@ -119,4 +154,6 @@ main(555)
 
 # generate cost function w graph
 # cost_function_graph_w(145.29999999999742)
+
+# cost_function_3D_graph(145.29999999999742, 4622.630000001118)
 # %%
