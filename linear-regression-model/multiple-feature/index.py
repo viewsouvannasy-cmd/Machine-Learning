@@ -1,5 +1,6 @@
 import numpy as np
-from graph import learning_curve
+import matplotlib.pyplot as plt
+from graph import learning_curve_graph
 
 X_train = np.array([[2104, 5, 1, 45], [1416, 3, 2, 40], [852, 2, 1, 35]])
 y_train = np.array([460, 232, 178])
@@ -74,4 +75,9 @@ def predict(x_i, w, b):
     return np.dot(w, x_norm) + b
 
 
-w, b, j_history = gradient_descent()
+iteration = 10
+alpha = 0.3
+w, b, j_history = gradient_descent(alpha, iteration)
+
+
+learning_curve_graph(j_history, iteration)
