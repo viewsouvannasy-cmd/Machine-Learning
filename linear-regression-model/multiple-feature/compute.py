@@ -66,6 +66,7 @@ def gradient_descent(alpha=0.3, num_iters=100):
     return w, b, j_history
 
 
-def predict(x_i, w, b):
+def predict(x_i, alpha, num_iters):
+    w, b, _ = gradient_descent(alpha, num_iters)
     x_norm = (np.array(x_i) - mu) / sigma
     return np.dot(w, x_norm) + b
