@@ -1,8 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-x_train = np.array([0.0, 1, 2, 3, 4, 5])
-y_train = np.array([0, 0, 0, 1, 1, 1])
+x_train = np.array([0.0, 1, 2, 3, 4, 5, 10])
+y_train = np.array([0, 0, 0, 1, 1, 1, 1])
 
 
 def sigmoid(z):
@@ -55,11 +55,22 @@ def main(x_input):
     w, b = cost_function()
     z = w * x_input + b
     g = sigmoid(z)
-
-    print(f"{g:.10f}")
+    prediction = 1 if g > 0.5 else 0
+    print(prediction)
 
     plt.scatter(x_train[pos], y_train[pos], marker="x", s=80, c="r", label="y=1")
     plt.scatter(x_train[neg], y_train[neg], marker="o", s=80, label="y=0")
+
+    xs = np.linspace(-1, x_train[-1], 200)
+    plt.plot(xs, sigmoid(w * xs + b), c="green", label="sigmoid")
+
+    boundary = -b / w
+    plt.axvline(boundary, ls="--", c="gray", label=f"boundary x={boundary:.2f}")
+    plt.axhline(0.5, ls=":", c="lightgray")
+
+    plt.scatter(
+        [x_input], [prediction], marker="*", s=100, c="gold", label="our prediction"
+    )
 
     plt.title("One feature")
     plt.ylabel("y")
@@ -67,4 +78,4 @@ def main(x_input):
     plt.legend()
 
 
-main(4)
+main(7)
