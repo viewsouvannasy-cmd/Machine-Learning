@@ -55,8 +55,8 @@ def main(x_input):
     w, b = cost_function()
     z = w * x_input + b
     g = sigmoid(z)
+
     prediction = 1 if g > 0.5 else 0
-    print(prediction)
 
     plt.scatter(x_train[pos], y_train[pos], marker="x", s=80, c="r", label="y=1")
     plt.scatter(x_train[neg], y_train[neg], marker="o", s=80, label="y=0")
